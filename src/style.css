@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #203c3b;
+  font: 16px Arial, sans-serif;
+}
+main { width: min(1056px, 94%); margin: clamp(32px, 10vh, 110px) auto; }
+header { margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+h1 { margin: 0 auto 0 0; font-size: 40px; letter-spacing: -1.5px; }
+button {
+  background: white;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 18px;
+  border: 1px solid #d5dcd7;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#preview { background: #10776e; border-color: transparent; color: white; }
+button:hover { filter: brightness(.94); }
+p:empty { display: none; }
+p { color: #576965; line-height: 1.5; margin: 14px 0 36px; }
+.game { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 26px; }
+section { width: min(100%, 506px); }
+h2 { margin: 0 0 14px; font-size: 21px; height: 30px; }
+.panel, dialog {
+  background: white;
+  border: 1px solid #e1e4dc;
+  border-radius: 20px;
+  box-shadow: 0 5px 14px #253c3408;
+  padding: 15px;
+}
+.panel { display: grid; grid-template-columns: 100%; place-items: center; height: 352px; }
+#board, #parts { display: grid; grid-template-columns: repeat(9, 1fr); width: 100%; }
+#board { max-width: 450px; outline: 1px solid #bfceca; }
+.cell, .slot { aspect-ratio: 1; min-width: 0; }
+.cell { background: #f1f5f2; box-shadow: inset 0 0 0 .5px #c5d3cf; }
+.cell:nth-child(even) { background: #e9efec; }
+#parts { gap: 3px; }
+.slot { background: #f3f5f2; border-radius: 5px; }
+.part {
+  width: 100%;
+  height: 100%;
+  background: url('./assets/coast.jpg') no-repeat;
+  background-size: 900% 600%;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 4px;
+}
+.selected { outline: 3px solid #ff9a32; position: relative; z-index: 1; }
+.dragging { position: fixed; pointer-events: none; box-shadow: 0 5px 12px #203c3b55; }
+.cell .part { border-radius: 0; cursor: default; touch-action: auto; }
+.cell.target { background: #b7ddd4; }
+dialog::backdrop { background: #19393788; }
+dialog img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+dialog button { display: block; margin: 14px auto 0; }
+@media (max-width: 1105px) {
+  main { max-width: 506px; margin: 22px auto; }
+  header { gap: 6px; margin-bottom: 18px; }
+  h1 { font-size: 26px; }
+  button { padding: 10px; font-size: 14px; }
+  p { margin: 10px 0 18px; font-size: 14px; }
+  .panel { height: auto; padding: 9px; }
+  #parts { max-width: 474px; }
+  h2 { font-size: 18px; margin-bottom: 6px; }
+  .game { gap: 15px; }
+}

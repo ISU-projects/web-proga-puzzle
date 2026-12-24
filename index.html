@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пазл</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Пазл</h1>
+      <button id="restart">Заново</button>
+      <button id="preview">Оригинал</button>
+    </header>
+    <p id="message" role="status"></p>
+    <div class="game">
+      <section>
+        <h2>Игровое поле</h2>
+        <div class="panel"><div id="board"></div></div>
+      </section>
+      <section>
+        <h2>Детали</h2>
+        <div class="panel"><div id="parts"></div></div>
+      </section>
+    </div>
+    <dialog>
+      <img src="./src/assets/coast.jpg" width="450" height="300" alt="Оранжевый фургон на побережье">
+      <form method="dialog"><button>Закрыть</button></form>
+    </dialog>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
